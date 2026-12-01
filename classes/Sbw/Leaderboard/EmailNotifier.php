@@ -33,28 +33,39 @@ class EmailNotifier
     public function sendNotifications(): void
     {
         try {
-            $stmt = Database::getConnection()->query(
-                "select `board_request`.`id`, `board_request`.`board_name`, `board_request`.`email`, `board_request`.`notified` from `board_request` where notified is null", );
-            $rows = $stmt->fetchAll(\PDO::FETCH_ASSOC);
-            foreach( $rows as $request ) {
+            $db   = Database::getConnection();
+            $rows = $db->query(
+                "select `id`, `board_name`, `email` from `board_request` where `notified` is null" )
+                ->fetchAll( \PDO::FETCH_ASSOC );
+            $markNotified = $db->prepare( "update `board_request` set `notified` = now() where `id` = :id" );
+        } catch ( \Throwable $e ) {
+            LOG->alert( "Database error: " . $e->getMessage() );
+            return;
+        }
+        LOG->debug( "start notifications", [ "count" => count( $rows ) ] );
+
+        foreach( $rows as $request ) {
+            try {
                 $board             = new \Sbw\Leaderboard\Board();
                 $board->board_name = $request["board_name"];
                 $board->freeze();
 
-                $request = new \Sbw\Leaderboard\BoardRequest( $request["id"] );
-                $request->notified = new \DateTime();
-                $request->freeze();
                 $this->sendNotification( $request, $board );
-            }
 
-        } catch ( \Exception $e ) {
-            LOG->alert( "Database error: " . $e->getMessage() );
+                // only mark as notified once the mail has actually been sent
+                $markNotified->execute( [ ':id' => $request["id"] ] );
+                $this->success++;
+            } catch ( \Throwable $e ) {
+                $this->failed++;
+                LOG->alert( "Notification failed", [ "id" => $request["id"], "error" => $e->getMessage() ] );
+            }
         }
+        LOG->info( "notifications done", [ "sent" => $this->success, "failed" => $this->failed ] );
     }
-    private function sendNotification( \Sbw\Leaderboard\BoardRequest &$request, \Sbw\Leaderboard\Board &$board ): void
+    private function sendNotification( array $request, \Sbw\Leaderboard\Board $board ): void
     {
         $body = <<<EOT
-        Hallo {$request->board_name},
+        Hallo {$request["board_name"]},
         Wir haben Deine Anfrage für die Board-Reservierung erhalten.
         Board Id ist: {$board->board_id}
         Bitte verwenden Sie diese ID, um auf das Board zuzugreifen.
@@ -64,10 +75,10 @@ class EmailNotifier
         $this->sendEmail( $request, $body );
     }
 
-    private function sendEmail( \Sbw\Leaderboard\BoardRequest &$request, string &$body ): void
+    private function sendEmail( array $request, string $body ): void
     {
         $this->mail->clearAddresses();
-        $this->mail->addAddress( $request->email, $request->board_name );
+        $this->mail->addAddress( $request["email"], $request["board_name"] );
         $this->mail->Body = $body;
 
         $this->mail->send();

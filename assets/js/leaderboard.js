@@ -1,4 +1,4 @@
-const boardId = 'b24ec04e2284a5ea699b0a40';
+const boardId = 'board-b24ec04e2284a5ea699b0a40';
 const baseUrl = `https://leaderboard.sbw.media/${boardId}`;
 const boardUrl = `${baseUrl}/BoardScore`;
 const scoreUrl = `${baseUrl}/LastScores`;

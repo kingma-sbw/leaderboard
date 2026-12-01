@@ -12,7 +12,9 @@ https://leaderboard.sbw.media/{boardId}/{Resource}
 Fill in the form *"get your own board id"* on <https://leaderboard.sbw.media/>
 (board name + email). The board id is sent to you by email within a few minutes.
 
-A board id is a 24 character hex string, e.g. `b24ec04e2284a5ea699b0a40`.
+New board ids look like `board-` + 24 hex characters, e.g. `board-3f9a0c1d2e4b5a6978c0d1e2`.
+Boards created before December 2026 have ids without the prefix (e.g. `b24ec04e2284a5ea699b0a40`); they stay valid.
+Always use the id exactly as you received it.
 
 ## 2. Setup
 
@@ -105,7 +107,7 @@ async function addScore(name, score) {
 }
 ```
 
-**All four fields are required.** A request without `board_id`, `score` or `date` fails with `500`.
+**All four fields are required.** A request without `board_id`, `score` or `date` is rejected with `400` (`Column '...' cannot be null`).
 
 `date` may be
 
@@ -128,7 +130,8 @@ Successful response (HTTP `200`):
 | `400` | `... foreign key constraint fails ...` | `board_id` in the body does not exist |
 | `404` | `Resource not found` | `BoardScore/{id}` does not exist on this board |
 | `405` | | `PUT` / `DELETE` |
-| `500` | | a required field is missing in the body |
+| `400` | `... Column 'date' cannot be null` | a required field is missing in the body |
+| `500` | | `POST` to `LastScores` (read-only) |
 
 ## Installation (server)
 

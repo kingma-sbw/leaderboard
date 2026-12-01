@@ -22,7 +22,7 @@ class EmailNotifier
             $this->mail->SMTPAuth   = true;
             $this->mail->Username   = SETTINGS['mail']['username'];
             $this->mail->Password   = SETTINGS['mail']['password'];
-            $this->mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+            $this->mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
             $this->mail->CharSet    = "UTF-8";
             $this->mail->setFrom( SETTINGS['mail']['fromEmail'], SETTINGS['mail']['fromName'] );
         } catch ( Exception $e ) {

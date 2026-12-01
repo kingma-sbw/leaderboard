@@ -90,7 +90,7 @@ async function addScore(name, score) {
     const payload = {
         board_id: boardId,      // required, must be your board id
         leader_name: name,      // required, max. 255 characters
-        score: score,           // required, must be a number (integer), not a string
+        score: score,           // required, integer ("17" is accepted too)
         date: new Date()        // required, see below
     };
     const response = await fetch(boardUrl, {
@@ -124,7 +124,6 @@ Successful response (HTTP `200`):
 |---|---|---|
 | `400` | `Board not found` | unknown board id in the url |
 | `400` | `Resource 'X' invalid` | unknown resource name |
-| `400` | `Could nor process request, int value expected 7` | `score` sent as a string |
 | `400` | `Could nor process request, Payload missing` | body is not valid JSON |
 | `400` | `... foreign key constraint fails ...` | `board_id` in the body does not exist |
 | `404` | `Resource not found` | `BoardScore/{id}` does not exist on this board |

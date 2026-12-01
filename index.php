@@ -67,7 +67,7 @@
     const boardUrl = `${baseUrl}/BoardScore`;
     async function setBoardScore() {
         let response;
-        // all four fields are required; score must be a number, not a string
+        // all four fields are required
         const payload = {
             board_id: boardId,
             leader_name: "Johannes",

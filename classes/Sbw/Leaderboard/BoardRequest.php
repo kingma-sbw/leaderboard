@@ -10,10 +10,10 @@ final class BoardRequest
 {
 	use \Kingsoft\Persist\Db\DBPersistTrait;
 
-	protected ?int       $id;
-	protected ?string    $board_name;
-	protected ?string    $email;
-	protected ?\DateTime $notified;
+	protected ?int       $id = null;
+	protected ?string    $board_name = null;
+	protected ?string    $email = null;
+	protected ?\DateTime $notified = null;
 
 	// Persist functions
 	public static function getPrimaryKey():string { return 'id'; }

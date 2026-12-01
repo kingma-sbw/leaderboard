@@ -10,15 +10,15 @@ final class Board
 {
 	use \Kingsoft\Persist\Db\DBPersistTrait;
 
-	protected ?string    $board_id;
-	protected ?string    $board_name;
+	protected ?string    $board_id = null;
+	protected ?string    $board_name = null;
 
 	// Persist functions
-	static public function getPrimaryKey():string { return 'board_id'; }
-	static public function isPrimaryKeyAutoIncrement():bool { return false; }
-	static public function nextPrimaryKey():string { return bin2hex(random_bytes(12)); }
-	static public function getTableName():string { return '`board`'; }
-	static public function getFields():array {
+	public static function getPrimaryKey():string { return 'board_id'; }
+	public static function isPrimaryKeyAutoIncrement():bool { return false; }
+	public static function nextPrimaryKey():string { return "board-" . bin2hex(random_bytes(12)); }
+	public static function getTableName():string { return '`board`'; }
+	public static function getFields():array {
 		return [
 			'board_id'           => ['string', 36 ], 		//	char(36)
 			'board_name'         => ['string', 255 ], 		//	varchar(255)

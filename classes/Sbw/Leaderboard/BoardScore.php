@@ -10,17 +10,17 @@ final class BoardScore
 {
 	use \Kingsoft\Persist\Db\DBPersistTrait;
 
-	protected ?int       $id;
-	protected ?string    $board_id;
-	protected ?string    $leader_name;
-	protected ?int       $score;
-	protected ?\DateTime $date;
+	protected ?int       $id = null;
+	protected ?string    $board_id = null;
+	protected ?string    $leader_name = null;
+	protected ?int       $score = null;
+	protected ?\DateTime $date = null;
 
 	// Persist functions
-	static public function getPrimaryKey():string { return 'id'; }
-	static public function isPrimaryKeyAutoIncrement():bool { return true; }
-	static public function getTableName():string { return '`board_score`'; }
-	static public function getFields():array {
+	public static function getPrimaryKey():string { return 'id'; }
+	public static function isPrimaryKeyAutoIncrement():bool { return true; }
+	public static function getTableName():string { return '`board_score`'; }
+	public static function getFields():array {
 		return [
 			'id'                 => ['int', 10 ], 		//	int(10) unsigned
 			'board_id'           => ['string', 36 ], 		//	char(36)

@@ -20,7 +20,7 @@ $log->pushHandler(
 
 $log->pushProcessor( function ($record) {
 	$record['extra']['user']      = $_SESSION['username'] ?? '';
-	$record['extra']['ip']        = $_SERVER['REMOTE_ADDR'];
+	$record['extra']['ip']        = $_SERVER['REMOTE_ADDR'] ?? 'cli';
 	$record['extra']['sessionId'] = substr( session_id(), 0, 8 );
 	return $record;
 } );

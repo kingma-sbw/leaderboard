@@ -9,6 +9,10 @@ RewriteEngine On
 # Enable mod_rewrite
 RewriteEngine On
 
+# Block internal folders and files (code, config, dependencies, logs)
+RewriteRule ^(config|classes|inc|db|vendor|logs)(/|$) - [F,L]
+RewriteRule ^(composer\.(json|lock)|README\.md|\.gitignore|mailer\.php|email-notify\.php|global\.php)$ - [F,L]
+
 # Allow direct access to existing files and directories
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d

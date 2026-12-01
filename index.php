@@ -42,10 +42,11 @@
     <details>
         <summary>get scoreboard</summary>
         <pre>
-    const scoreUrl = `${baseUrl}/LastScores`;
+    // LastScores: sorted by score, highest first. Max. 10 entries unless you add [offset,limit]
+    const scoreUrl = `${baseUrl}/LastScores[0,10]`;
     async function getBoardScore() {
         try {
-            const response = await fetch(boardUrl);
+            const response = await fetch(scoreUrl);
             if (!response.ok) {
                 throw new Error('Network response was not ok ' + response.statusText);
             }
@@ -66,6 +67,7 @@
     const boardUrl = `${baseUrl}/BoardScore`;
     async function setBoardScore() {
         let response;
+        // all four fields are required; score must be a number, not a string
         const payload = {
             board_id: boardId,
             leader_name: "Johannes",
@@ -91,6 +93,12 @@
         getBoardScore();
     }
     </pre>
+    </details>
+
+    <details>
+        <summary>full documentation</summary>
+        <p>See the <a href="https://github.com/kingma-sbw/leaderboard#readme">README</a>
+            for all resources, paging with <code>[offset,limit]</code> and error codes.</p>
     </details>
 
     <details>

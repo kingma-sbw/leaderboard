@@ -1,0 +1,34 @@
+<script>
+
+	const boardId = 'dafa744921e8579d3720edc2';
+	const baseUrl = `https://leaderboard.sbw.media/${boardId}`;
+	const boardUrl = `${baseUrl}/BoardScore`;
+
+	async function setBoardScore() {
+            let response;
+            const payload = {
+                board_id: "885c95c9e01ec3e9db0636a5",
+                leader_name: "pug",
+                score: 327,
+                date: new Date()
+            };
+            try {
+                response = await fetch(boardUrl, {
+                    method: 'POST',
+                    body: JSON.stringify(payload),
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                if (!response.ok) {
+                    throw new Error('Network response was not ok ' + response.statusText);
+                }
+            } catch (error) {
+                console.error('Error setting board score:', error);
+                return;
+            }
+            const data = await response.json();
+        }
+
+	while(true)setBoardScore();
+</script>
